@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcado - Adivina la Palabra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🎮 Juego del Ahorcado</h1>
+        </header>
+
+        <main class="game-main">
+            <section class="stats-section">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Intentos</span>
+                        <div class="hearts-container" id="hearts-container">
+                            <!-- Corazones generados dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Errores</span>
+                        <span class="stat-value" id="mistakes-count">0/6</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Nivel</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallows-section">
+                <div class="gallows-container" id="gallows-container">
+                    <svg class="gallows-svg" viewBox="0 0 200 250" id="gallows-svg">
+                        <!-- Base -->
+                        <line x1="30" y1="240" x2="170" y2="240" stroke="#333" stroke-width="6"/>
+                        <!-- Poste vertical -->
+                        <line x1="70" y1="240" x2="70" y2="40" stroke="#333" stroke-width="6"/>
+                        <!-- Travesaño -->
+                        <line x1="70" y1="40" x2="150" y2="40" stroke="#333" stroke-width="6"/>
+                        <!-- Cuerda -->
+                        <line x1="70" y1="40" x2="70" y2="70" stroke="#333" stroke-width="2"/>
+
+                        <!-- Parte 1: Cabeza (error 1) -->
+                        <circle cx="70" cy="95" r="25" class="gallows-part part-1" style="display: none;"/>
+
+                        <!-- Parte 2: Cuerpo (error 2) -->
+                        <line x1="70" y1="120" x2="70" y2="190" class="gallows-part part-2" style="display: none;"/>
+
+                        <!-- Parte 3: Brazo izquierdo (error 3) -->
+                        <line x1="70" y1="120" x2="45" y2="145" class="gallows-part part-3" style="display: none;"/>
+
+                        <!-- Parte 4: Brazo derecho (error 4) -->
+                        <line x1="70" y1="120" x2="95" y2="145" class="gallows-part part-4" style="display: none;"/>
+
+                        <!-- Parte 5: Pierna izquierda (error 5) -->
+                        <line x1="70" y1="190" x2="45" y2="220" class="gallows-part part-5" style="display: none;"/>
+
+                        <!-- Parte 6: Pierna derecha (error 6) -->
+                        <line x1="70" y1="190" x2="95" y2="220" class="gallows-part part-6" style="display: none;"/>
+                    </svg>
+                </div>
+            </section>
+
+            <section class="word-section">
+                <h2 class="word-section-label">Adivina la palabra:</h2>
+                <div class="word-display" id="word-display">
+                    <!-- Los slots se generarán dinámicamente -->
+                </div>
+                <!-- La palabra se oculta para aumentar el desafío -->
+            </section>
+
+            <section class="keyboard-section">
+                <h2 class="keyboard-section-label">Letras</h2>
+                <div class="keyboard" id="keyboard">
+                    <!-- Botones generados dinámicamente -->
+                </div>
+            </section>
+
+            <section class="message-section" id="message-section">
+                <div class="message" id="message"></div>
+            </section>
+
+            <section class="controls-section">
+                <div class="controls">
+                    <button class="btn btn-primary" id="toggle-word-btn">👁️ Mostrar/Ocultar Palabra</button>
+                    <button class="btn btn-secondary" id="restart-btn">🔄 Jugar de nuevo</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

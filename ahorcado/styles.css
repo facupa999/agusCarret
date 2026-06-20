@@ -1,0 +1,505 @@
+/* Estilos del juego del Ahorcado */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.game-container {
+    max-width: 1000px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf, #e94560);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.game-main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Estilos de estadísticas */
+.stats-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stat-item {
+    text-align: center;
+    min-width: 80px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-value:hover {
+    transform: scale(1.05);
+}
+
+.hearts-container {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.heart {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.heart.lost {
+    filter: grayscale(100%);
+    transform: scale(0.8);
+    animation: none;
+}
+
+/* Sección del ahorcado */
+.gallows-section {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.gallows-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+}
+
+.gallows-svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.line {
+    stroke-linecap: round;
+    transition: all 0.3s ease;
+}
+
+.line {
+    stroke: #e94560;
+}
+
+/* Animación suave al aparecer partes del cuerpo */
+.gallows-part {
+    animation: appear 0.4s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Sección de la palabra */
+.word-section {
+    text-align: center;
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.word-section-label {
+    display: block;
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.word-display {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.letter-slot {
+    width: 45px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #00d4ff;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.letter-slot.guessed {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: rgba(0, 212, 255, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.letter-slot.correct {
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+}
+
+.letter-slot.wrong {
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 68, 68, 0.15);
+    border-color: rgba(255, 68, 68, 0.3);
+}
+
+.letter-slot[data-letter=" "] {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.letter-slot[data-letter=" "]:first-child {
+    visibility: visible;
+    width: 45px;
+    height: 55px;
+}
+
+/* Estilos para letras visibles (mostradas por el botón, no adivinadas) */
+.letter-slot.visible {
+    /* Colores neutrales para letras visibles pero no adivinadas */
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+/* Sección del teclado */
+.keyboard-section {
+    text-align: center;
+}
+
+.keyboard-section-label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.key-btn {
+    padding: 12px 14px;
+    min-width: 42px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.key-btn:hover:not(:disabled) {
+    background: linear-gradient(145deg, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0.15));
+    border-color: #00d4ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+}
+
+.key-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.key-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.key-btn.guessed-correct {
+    background: linear-gradient(145deg, rgba(0, 255, 136, 0.4), rgba(0, 255, 136, 0.15));
+    border-color: #00ff88;
+    box-shadow: 0 3px 15px rgba(0, 255, 136, 0.3);
+}
+
+.key-btn.guessed-wrong {
+    background: linear-gradient(145deg, rgba(255, 68, 68, 0.4), rgba(255, 68, 68, 0.15));
+    border-color: #ff4444;
+    box-shadow: 0 3px 15px rgba(255, 68, 68, 0.3);
+}
+
+/* Sección de mensajes */
+.message-section {
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message {
+    padding: 20px 25px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 100%;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.victory {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 212, 255, 0.2));
+    border: 2px solid #00ff88;
+    animation: fadeIn 0.5s ease;
+}
+
+.message.defeat {
+    background: linear-gradient(135deg, rgba(255, 68, 68, 0.3), rgba(189, 0, 255, 0.2));
+    border: 2px solid #ff4444;
+    animation: fadeIn 0.5s ease;
+}
+
+.message.info {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Botones de control */
+.controls-section {
+    text-align: center;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1));
+    border-color: #00d4ff;
+    transform: translateY(-2px);
+}
+
+/* Diseño responsivo */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .stat-item {
+        min-width: auto;
+        flex: 1;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+        padding: 8px;
+    }
+
+    .letter-slot {
+        width: 38px;
+        height: 48px;
+        font-size: 1.5rem;
+    }
+
+    .key-btn {
+        padding: 10px 12px;
+        min-width: 38px;
+        font-size: 0.9rem;
+    }
+
+    .message {
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-slot {
+        width: 32px;
+        height: 42px;
+        font-size: 1.3rem;
+    }
+
+    .keyboard {
+        gap: 4px;
+    }
+
+    .key-btn {
+        min-width: 32px;
+        padding: 9px 11px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Estilos para el botón de mostrar/ocultar palabra */
+#toggle-word-btn {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-color: #ffd700;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+#toggle-word-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+}
+
+#toggle-word-btn:active {
+    transform: translateY(-1px);
+}
+
+#toggle-word-btn.guessed-correct {
+    background: linear-gradient(135deg, #00ff88, #00d4ff);
+    border-color: #00ff88;
+    box-shadow: 0 3px 15px rgba(0, 255, 136, 0.3);
+}
+
+#toggle-word-btn.guessed-wrong {
+    background: linear-gradient(135deg, rgba(255, 68, 68, 0.4), rgba(255, 68, 68, 0.15));
+    border-color: #ff4444;
+    box-shadow: 0 3px 15px rgba(255, 68, 68, 0.3);
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .controls {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+

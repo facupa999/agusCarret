@@ -1,0 +1,1 @@
+- [Juego del Ahorcado](ahorcado/instructions.md) - Frontend completo del juego con 3 palabras (nave, tanque, aeronave), dibujo del ahorcado progresivo, 3 niveles, teclado virtual y físico, diseño responsivo.
